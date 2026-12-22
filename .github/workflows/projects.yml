@@ -1,0 +1,41 @@
+# Keeps the "Open source" table in README.md in step with the public,
+# non-archived repositories of getbananalabs. See scripts/projects.mjs.
+name: Project list
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: project-list
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Test
+        run: node --test scripts/projects.test.mjs
+
+      - name: Update the table
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/projects.mjs --readme README.md
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "Sidney Hornych"
+          git config user.email "33890712+sidneyhornych@users.noreply.github.com"
+          git commit -m "Update the project list" -- README.md
+          git push
