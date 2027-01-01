@@ -43,7 +43,7 @@ test("orders by stars, then newest, then name", () => {
 test("display name comes from the map, then a short H1, then the repository name", () => {
   assert.equal(firstH1("<p><img alt='x'></p>\n\n# CTEK CS ONE\n\ntext"), "CTEK CS ONE");
   assert.equal(firstH1("Lights\n======\n"), "Lights");
-  assert.equal(firstH1('<h1 align="center"><b>ZBT-2</b> Light</h1>'), "ZBT-2 Light");
+  assert.equal(firstH1('<h1 align="texttop"><b>ZBT-2</b> Light</h1>'), "ZBT-2 Light");
   assert.equal(firstH1("```\n# not a heading\n```\n## Install"), null);
   assert.equal(firstH1(`# ${"x".repeat(41)}`), null);
   assert.equal(displayName(repo("zbt2-light"), "## Install"), "ZBT-2 Light");

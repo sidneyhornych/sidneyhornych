@@ -28,19 +28,19 @@ I like giving the devices around me a new job. Some of the code is open source.
 
 <!-- projects:start -->
 
-**[ZBT-2 Light](https://github.com/getbananalabs/zbt2-light)**<br>The light on your Zigbee adapter shows how your home is doing.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="center"></picture> [getbananalabs/zbt2-light](https://github.com/getbananalabs/zbt2-light)
+**[ZBT-2 Light](https://github.com/getbananalabs/zbt2-light)**<br>The light on your Zigbee adapter shows how your home is doing.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="texttop"></picture> [getbananalabs/zbt2-light](https://github.com/getbananalabs/zbt2-light)
 
-**[Kindle Weather & Desk Panel](https://github.com/getbananalabs/kindle-weather-desk-panel)**<br>An old Kindle becomes a calm weather panel for your desk.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="center"></picture> [getbananalabs/kindle-weather-desk-panel](https://github.com/getbananalabs/kindle-weather-desk-panel)
+**[Kindle Weather & Desk Panel](https://github.com/getbananalabs/kindle-weather-desk-panel)**<br>An old Kindle becomes a calm weather panel for your desk.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="texttop"></picture> [getbananalabs/kindle-weather-desk-panel](https://github.com/getbananalabs/kindle-weather-desk-panel)
 
-**[Mac Chip Meter](https://github.com/getbananalabs/mac-chip-meter)**<br>An old Android phone shows how hard your Mac is working.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="center"></picture> [getbananalabs/mac-chip-meter](https://github.com/getbananalabs/mac-chip-meter)
+**[Mac Chip Meter](https://github.com/getbananalabs/mac-chip-meter)**<br>An old Android phone shows how hard your Mac is working.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="texttop"></picture> [getbananalabs/mac-chip-meter](https://github.com/getbananalabs/mac-chip-meter)
 
-**[CTEK CS ONE](https://github.com/getbananalabs/ctek-cs-one)**<br>Follow every charge of your battery in Home Assistant.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="center"></picture> [getbananalabs/ctek-cs-one](https://github.com/getbananalabs/ctek-cs-one)
+**[CTEK CS ONE](https://github.com/getbananalabs/ctek-cs-one)**<br>Follow every charge of your battery in Home Assistant.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="texttop"></picture> [getbananalabs/ctek-cs-one](https://github.com/getbananalabs/ctek-cs-one)
 
-**[BananaMigrator.](https://github.com/getbananalabs/BananaLabs)**<br>Moves a site off Framer to your own hosting. A plugin for Claude Code.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="center"></picture> [getbananalabs/BananaLabs](https://github.com/getbananalabs/BananaLabs)
+**[BananaMigrator.](https://github.com/getbananalabs/BananaLabs)**<br>Moves a site off Framer to your own hosting. A plugin for Claude Code.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="texttop"></picture> [getbananalabs/BananaLabs](https://github.com/getbananalabs/BananaLabs)
 
 <!-- projects:end -->
 
-**[A clean Google TV](https://github.com/Gathin23/cleanyourtv/discussions/5290)**<br>No bloatware and no ads on the home screen, thanks to cleanyourtv. I added screen time and a daily limit in Home Assistant.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="center"></picture> [Gathin23/cleanyourtv, discussion 5290](https://github.com/Gathin23/cleanyourtv/discussions/5290)
+**[A clean Google TV](https://github.com/Gathin23/cleanyourtv/discussions/5290)**<br>No bloatware and no ads on the home screen, thanks to cleanyourtv. I added screen time and a daily limit in Home Assistant.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="texttop"></picture> [Gathin23/cleanyourtv, discussion 5290](https://github.com/Gathin23/cleanyourtv/discussions/5290)
 
 <p>
 <picture>

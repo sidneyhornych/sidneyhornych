@@ -107,7 +107,7 @@ export function textProblems(text) {
   return problems;
 }
 
-const ICON = `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="center"></picture>`;
+const ICON = `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="texttop"></picture>`;
 
 export function renderList(projects) {
   return projects
