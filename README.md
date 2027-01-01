@@ -2,7 +2,7 @@
 
 My main job is at [Twogether.One](https://www.twogether.one). On the side, I build software at [Banana Labs](https://getbananalabs.com) and find new uses for old devices.
 
-**Banana Labs**<br>BananaOffice. is a family of products for work and for home.
+**Banana Labs**<br>BananaOffice. is a family of products for work and for home.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="texttop"></picture> [getbananalabs](https://github.com/getbananalabs)
 
 <p>
 <a href="https://bananaoffice.twogether.one">
