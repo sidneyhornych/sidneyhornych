@@ -1,20 +1,52 @@
-### Hi, I'm Sidney Zdeněk
+### Hi, I'm Sidney.
 
-I build software at [Banana Labs](https://bananalabs.twogether.one), a [Twogether.One](https://www.twogether.one) company. In my spare time I make my own home run better with Home Assistant, and I publish the parts that can help other people too.
+My main job is at [Twogether.One](https://www.twogether.one). On the side, I build software at [Banana Labs](https://getbananalabs.com) and find new uses for old devices.
 
-#### Open source
+#### Banana Labs
+
+BananaOffice. is a family of products for work and for home.
+
+<p>
+<a href="https://bananaoffice.twogether.one">
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/getbananalabs/.github/HEAD/profile/images/bananaoffice-mobile.png">
+    <img src="https://raw.githubusercontent.com/getbananalabs/.github/HEAD/profile/images/bananaoffice.png" alt="BananaOffice. Products for work and home, built to one standard: BananaPay., BananaHR., BananaSign., BananaReport., BananaHouseHold. and Banana Home. Not open source. Banana Home, for Apple Watch and iPhone, is in development." width="100%">
+  </picture>
+</a>
+</p>
+
+#### Small projects
+
+I like giving the devices around me a new job. Some of the code is open source.
+
+<p>
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/sidneyhornych/sidneyhornych/widgets/devices-mobile.svg">
+  <img src="https://raw.githubusercontent.com/sidneyhornych/sidneyhornych/widgets/devices.svg" alt="Devices with a new job: a Kindle Voyage is a weather panel, an Alcatel U3 is a monitor for a Mac, a CHiQ TV has an ad-free home screen and no bloatware, and a Zigbee adapter is a status light for the home" width="100%">
+</picture>
+</p>
 
 <!-- projects:start -->
 
-| Project | What it does |
-|---|---|
-| [**ZBT-2 Light**](https://github.com/getbananalabs/zbt2-light) | Turns the color light of Home Assistant Connect ZBT-2 into a status light for your home: colors and effects, a night mode, and blueprints for the house state and a voice assistant. Unofficial. |
-| [**Kindle Weather & Desk Panel**](https://github.com/getbananalabs/kindle-weather-desk-panel) | Turn an old Kindle into a calm weather panel for your desk, with air quality, sun and moon. |
-| [**Mac Chip Meter**](https://github.com/getbananalabs/mac-chip-meter) | Turn an old Android phone into a live CPU, GPU, memory and disk monitor for your Mac, over USB. |
-| [**CTEK CS ONE**](https://github.com/getbananalabs/ctek-cs-one) | Connects a CTEK CS ONE Gen 2 battery charger to Home Assistant: live voltage, current and charging phase, a message when the battery is full, and the history of every charge. Unofficial and read only. |
-| [**BananaLabs**](https://github.com/getbananalabs/BananaLabs) | A plugin marketplace for Claude Code, starting with BananaMigrator. |
+**[ZBT-2 Light](https://github.com/getbananalabs/zbt2-light)**<br>The light on your Zigbee adapter shows how your home is doing.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="center"></picture> [getbananalabs/zbt2-light](https://github.com/getbananalabs/zbt2-light)
+
+**[Kindle Weather & Desk Panel](https://github.com/getbananalabs/kindle-weather-desk-panel)**<br>An old Kindle becomes a calm weather panel for your desk.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="center"></picture> [getbananalabs/kindle-weather-desk-panel](https://github.com/getbananalabs/kindle-weather-desk-panel)
+
+**[Mac Chip Meter](https://github.com/getbananalabs/mac-chip-meter)**<br>An old Android phone shows how hard your Mac is working.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="center"></picture> [getbananalabs/mac-chip-meter](https://github.com/getbananalabs/mac-chip-meter)
+
+**[CTEK CS ONE](https://github.com/getbananalabs/ctek-cs-one)**<br>Follow every charge of your battery in Home Assistant.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="center"></picture> [getbananalabs/ctek-cs-one](https://github.com/getbananalabs/ctek-cs-one)
+
+**[BananaMigrator.](https://github.com/getbananalabs/BananaLabs)**<br>Moves a site off Framer to your own hosting. A plugin for Claude Code.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="center"></picture> [getbananalabs/BananaLabs](https://github.com/getbananalabs/BananaLabs)
 
 <!-- projects:end -->
 
-Found a bug or have an idea? Open an issue in the project. I'm happy to help.
+**[A clean Google TV](https://github.com/Gathin23/cleanyourtv/discussions/5290)**<br>No bloatware and no ads on the home screen, thanks to cleanyourtv. I added screen time and a daily limit in Home Assistant.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="center"></picture> [Gathin23/cleanyourtv, discussion 5290](https://github.com/Gathin23/cleanyourtv/discussions/5290)
 
+<p>
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/sidneyhornych/sidneyhornych/widgets/projects-mobile.svg">
+  <img src="https://raw.githubusercontent.com/sidneyhornych/sidneyhornych/widgets/projects.svg" alt="Latest releases of these projects and the languages they are written in" width="100%">
+</picture>
+</p>
+
+Found a bug or have an idea? Open an issue in the project.

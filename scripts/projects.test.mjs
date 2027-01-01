@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  buildProjects, description, displayName, firstH1, renderTable, replaceBlock, selectRepos, textProblems,
+  buildProjects, description, displayName, firstH1, renderList, replaceBlock, selectRepos, textProblems,
 } from "./projects.mjs";
 
 const repo = (name, extra = {}) => ({
@@ -40,18 +40,19 @@ test("orders by stars, then newest, then name", () => {
   assert.deepEqual(names, ["starred", "a-new", "a-same", "b-old"]);
 });
 
-test("display name comes from a short H1, then the map, then the repository name", () => {
+test("display name comes from the map, then a short H1, then the repository name", () => {
   assert.equal(firstH1("<p><img alt='x'></p>\n\n# CTEK CS ONE\n\ntext"), "CTEK CS ONE");
   assert.equal(firstH1("Lights\n======\n"), "Lights");
   assert.equal(firstH1('<h1 align="center"><b>ZBT-2</b> Light</h1>'), "ZBT-2 Light");
   assert.equal(firstH1("```\n# not a heading\n```\n## Install"), null);
   assert.equal(firstH1(`# ${"x".repeat(41)}`), null);
   assert.equal(displayName(repo("zbt2-light"), "## Install"), "ZBT-2 Light");
-  assert.equal(displayName(repo("zbt2-light"), "# Own Title"), "Own Title");
+  assert.equal(displayName(repo("other"), "# Own Title"), "Own Title");
   assert.equal(displayName(repo("new-thing"), ""), "new-thing");
 });
 
-test("description ends with a full stop", () => {
+test("description ends with a full stop, and a tagline wins", () => {
+  assert.equal(description(repo("ctek-cs-one")), "Follow every charge of your battery in Home Assistant.");
   assert.equal(description(repo("a", { description: "Shows the state of your home" })), "Shows the state of your home.");
   assert.equal(description(repo("a", { description: "Moves a site with BananaMigrator." })), "Moves a site with BananaMigrator.");
   assert.equal(description(repo("a", { description: null })), "");
@@ -72,8 +73,9 @@ test("a bad description stops the run instead of writing", () => {
 });
 
 test("rewrites only the block between the markers", () => {
-  const table = renderTable([{ name: "A|B", description: "One | two.", url: "https://example.com" }]);
-  assert.equal(table, "| Project | What it does |\n|---|---|\n| [**A\\|B**](https://example.com) | One \\| two. |");
+  const list = renderList([{ name: "ZBT-2 Light", description: "A light.", url: "https://github.com/getbananalabs/zbt2-light" }]);
+  assert.match(list, /^\*\*\[ZBT-2 Light\]\(https:\/\/github\.com\/getbananalabs\/zbt2-light\)\*\*<br>A light\.<br>/);
+  assert.match(list, /\[getbananalabs\/zbt2-light\]\(https:\/\/github\.com\/getbananalabs\/zbt2-light\)$/);
   const readme = "intro\n\n<!-- projects:start -->\nold\n<!-- projects:end -->\n\noutro\n";
   assert.equal(replaceBlock(readme, "T"), "intro\n\n<!-- projects:start -->\n\nT\n\n<!-- projects:end -->\n\noutro\n");
   assert.throws(() => replaceBlock("no markers", "T"), /exactly one/);

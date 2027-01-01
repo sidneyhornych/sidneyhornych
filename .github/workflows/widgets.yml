@@ -1,0 +1,53 @@
+# Draws the pictures of the profile every hour. They live alone on the branch
+# "widgets", which is replaced each time: the history of main stays clean, and
+# the updates do not count as contributions.
+name: Widgets
+
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: widgets
+  cancel-in-progress: false
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Test
+        run: node --test scripts/*.test.mjs
+
+      - name: Draw
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/widgets.mjs --out widgets
+
+      - name: Publish if changed
+        run: |
+          if git fetch --depth 1 origin widgets 2>/dev/null; then
+            mkdir old && git archive FETCH_HEAD | tar -x -C old
+            if diff -r old widgets >/dev/null; then
+              echo "No change."
+              exit 0
+            fi
+          fi
+          git config user.name "Sidney Hornych"
+          git config user.email "33890712+sidneyhornych@users.noreply.github.com"
+          tree=$(git add -f widgets && git write-tree --prefix=widgets/)
+          git push --force origin "$(git commit-tree "$tree" -m "Update the widgets"):refs/heads/widgets"
+
+      # GitHub pauses schedules in a repository without commits for 60 days.
+      # Enabling the workflow again starts that count over.
+      - name: Keep the schedule running
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/widgets.yml/enable"

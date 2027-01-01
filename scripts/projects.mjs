@@ -1,17 +1,14 @@
 #!/usr/bin/env node
-// Keeps the "Open source" table of a profile README in step with the public
+// Keeps the list of open source projects in the profile README in step with the public
 // repositories of the getbananalabs organization.
 //
-//   node scripts/projects.mjs --readme <file>            rewrite the table
+//   node scripts/projects.mjs --readme <file>            rewrite the list
 //   node scripts/projects.mjs --readme <file> --dry-run  print it, write nothing
 //
 // Only the lines between <!-- projects:start --> and <!-- projects:end -->
 // are replaced. No dependencies: Node 20 or newer (global fetch). GITHUB_TOKEN
 // is sent when set, only to raise the API rate limit; everything read here is
 // public.
-//
-// The same file lives in getbananalabs/.github and sidneyhornych/sidneyhornych.
-// Change both copies together.
 
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
@@ -24,13 +21,22 @@ export const ORG = "getbananalabs";
 //                    archived; archived repositories are left out anyway.
 export const EXCLUDE = new Set([".github", "boardherald-mcp"]);
 
-// Display name, in this order: the first H1 of the repository README (when it
-// is at most MAX_NAME characters), then this map, then the repository name.
-// The READMEs open with an image instead of an H1, so the map carries the
-// names today.
+// Display name, in this order: this map, then the first H1 of the repository README
+// (when it is at most MAX_NAME characters), then the repository name.
 export const DISPLAY_NAMES = {
   "ctek-cs-one": "CTEK CS ONE",
   "zbt2-light": "ZBT-2 Light",
+  "BananaLabs": "BananaMigrator.",
+};
+
+// One short sentence for the profile. A project without one shows its GitHub
+// description, so a new repository appears on its own.
+export const TAGLINES = {
+  "mac-chip-meter": "An old Android phone shows how hard your Mac is working.",
+  "kindle-weather-desk-panel": "An old Kindle becomes a calm weather panel for your desk.",
+  "zbt2-light": "The light on your Zigbee adapter shows how your home is doing.",
+  "ctek-cs-one": "Follow every charge of your battery in Home Assistant.",
+  "BananaLabs": "Moves a site off Framer to your own hosting. A plugin for Claude Code.",
 };
 export const MAX_NAME = 40;
 
@@ -44,7 +50,7 @@ const START = "<!-- projects:start -->";
 const END = "<!-- projects:end -->";
 
 // Order: most stars first, then the newest project, then by name. Pushes do
-// not reorder the table, so it only changes when the projects do.
+// not reorder the list, so it only changes when the projects do.
 export function selectRepos(repos) {
   return repos
     .filter((r) => r.visibility === "public" && !r.private && !r.archived && !r.fork && !r.disabled)
@@ -82,11 +88,11 @@ export function firstH1(markdown) {
 }
 
 export function displayName(repo, readme) {
-  return firstH1(readme ?? "") ?? DISPLAY_NAMES[repo.name] ?? repo.name;
+  return DISPLAY_NAMES[repo.name] ?? firstH1(readme ?? "") ?? repo.name;
 }
 
 export function description(repo) {
-  const text = (repo.description ?? "").replace(/\s+/g, " ").trim();
+  const text = (TAGLINES[repo.name] ?? repo.description ?? "").replace(/\s+/g, " ").trim();
   if (!text) return "";
   return /[.!?]$/.test(text) ? text : `${text}.`;
 }
@@ -101,26 +107,24 @@ export function textProblems(text) {
   return problems;
 }
 
-const cell = (text) => text.replace(/\|/g, "\\|");
+const ICON = `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="center"></picture>`;
 
-export function renderTable(projects) {
-  return [
-    "| Project | What it does |",
-    "|---|---|",
-    ...projects.map((p) => `| [**${cell(p.name)}**](${p.url}) | ${cell(p.description)} |`),
-  ].join("\n");
+export function renderList(projects) {
+  return projects
+    .map((p) => `**[${p.name}](${p.url})**<br>${p.description}<br>${ICON} [${p.url.replace("https://github.com/", "")}](${p.url})`)
+    .join("\n\n");
 }
 
-export function replaceBlock(readme, table) {
+export function replaceBlock(readme, list) {
   const start = readme.indexOf(START);
   const end = readme.indexOf(END);
   if (start < 0 || end < 0 || end < start || readme.indexOf(START, start + 1) >= 0 || readme.indexOf(END, end + 1) >= 0) {
     throw new Error(`The README needs exactly one ${START} followed by one ${END}.`);
   }
-  return `${readme.slice(0, start)}${START}\n\n${table}\n\n${readme.slice(end)}`;
+  return `${readme.slice(0, start)}${START}\n\n${list}\n\n${readme.slice(end)}`;
 }
 
-// Fails instead of writing a partial table: a project without a description
+// Fails instead of writing a partial list: a project without a description
 // or with text that breaks the rules stops the run, and the README stays as it is.
 export function buildProjects(repos, readmes) {
   const problems = [];
@@ -135,11 +139,11 @@ export function buildProjects(repos, readmes) {
     return project;
   });
   if (!projects.length) problems.push(`no public projects found in ${ORG}`);
-  if (problems.length) throw new Error(`Table not updated:\n  ${problems.join("\n  ")}`);
+  if (problems.length) throw new Error(`List not updated:\n  ${problems.join("\n  ")}`);
   return projects;
 }
 
-async function api(path, accept = "application/vnd.github+json") {
+export async function api(path, accept = "application/vnd.github+json") {
   const headers = { Accept: accept, "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "profile-projects" };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   const res = await fetch(`https://api.github.com${path}`, { headers });
@@ -148,7 +152,7 @@ async function api(path, accept = "application/vnd.github+json") {
   return accept.endsWith(".raw") ? res.text() : res.json();
 }
 
-async function fetchRepos() {
+export async function fetchRepos() {
   const repos = [];
   for (let page = 1; ; page++) {
     const batch = await api(`/orgs/${ORG}/repos?type=public&per_page=100&page=${page}`);
@@ -168,12 +172,12 @@ async function main(args) {
   for (const repo of selectRepos(repos)) {
     readmes[repo.name] = await api(`/repos/${ORG}/${repo.name}/readme`, "application/vnd.github.raw");
   }
-  const table = renderTable(buildProjects(repos, readmes));
+  const list = renderList(buildProjects(repos, readmes));
   const before = await readFile(file, "utf8");
-  const after = replaceBlock(before, table);
+  const after = replaceBlock(before, list);
 
   if (dryRun) {
-    console.log(table);
+    console.log(list);
     console.log(after === before ? "\nNo change." : `\n${file} would change.`);
   } else if (after !== before) {
     await writeFile(file, after);
