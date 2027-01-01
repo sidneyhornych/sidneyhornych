@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 // Draws the pictures of the profile README as SVG: the devices with a new job,
-// and the latest releases next to the languages of the public projects.
+// and the languages of the public projects next to those of the other ones.
 //
 //   node scripts/widgets.mjs --out <folder>
 //
 // GITHUB_TOKEN is used when set, only to raise the API rate limit.
+//
+// The other projects are private, so their shares are measured separately and
+// kept in assets/other-languages.json. Copied pages and libraries are left out.
 //
 // Every picture comes in a wide version and a narrow one for phones. Nothing
 // is written unless all the data arrived, so a failed run keeps the old
@@ -12,13 +15,17 @@
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { api, buildProjects, fetchRepos, ORG, selectRepos } from "./projects.mjs";
+import { api, fetchRepos, ORG, selectRepos } from "./projects.mjs";
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const COLOR = { white: "#f5f5f7", text: "#dcdae1", gray: "#a5a2ac", dim: "#8f8c96", gold: "#ffc86e", line: "#2a2a2e" };
-const LANGUAGE_COLORS = ["#ffc86e", "#d99a45", "#a8752f", "#765426"];
+const MAX_LANGUAGES = 4;
+// A language has the same color in both charts.
+const LANGUAGE_COLORS = {
+  Python: "#ffc86e", JavaScript: "#d99a45", Lua: "#a8752f", Java: "#765426",
+  TypeScript: "#6fa9dc", CSS: "#3f6c96", HTML: "#8c7fb5", Swift: "#c9694f", Shell: "#7f9a6a",
+};
+const UNKNOWN_COLOR = "#8a8791";
 const OTHER_COLOR = "#45444b";
-const MAX_RELEASES = 4;
 
 // "made" is when the model came out, "hired" when the new job was first shown
 // in public. Both are dates of the kind 2026-12-31.
@@ -43,7 +50,6 @@ export const DEVICES = [
 
 const escape = (text) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const round = (number) => Number(number.toFixed(2));
-export const shortDate = (date) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${Number(date.slice(8, 10))}`;
 
 function text(x, y, size, color, weight, content, { end = false, spacing = 0 } = {}) {
   const extra = (end ? ' text-anchor="end"' : "") + (spacing ? ` letter-spacing="${spacing}"` : "");
@@ -103,27 +109,13 @@ export function drawDevices(devices, today, narrow, font) {
 export function shares(byLanguage) {
   const sorted = Object.entries(byLanguage).sort((a, b) => b[1] - a[1]);
   const total = sorted.reduce((sum, [, bytes]) => sum + bytes, 0);
-  const rest = sorted.slice(LANGUAGE_COLORS.length).reduce((sum, [, bytes]) => sum + bytes, 0);
-  const main = sorted.slice(0, LANGUAGE_COLORS.length).map(([name, bytes], i) => ({ name, share: bytes / total, color: LANGUAGE_COLORS[i] }));
+  const rest = sorted.slice(MAX_LANGUAGES).reduce((sum, [, bytes]) => sum + bytes, 0);
+  const main = sorted.slice(0, MAX_LANGUAGES).map(([name, bytes]) => ({ name, share: bytes / total, color: LANGUAGE_COLORS[name] ?? UNKNOWN_COLOR }));
   return rest ? [...main, { name: "Other", share: rest / total, color: OTHER_COLOR }] : main;
 }
 
-function drawReleases(releases, x, y, width) {
-  return [
-    text(x, y, 18, COLOR.white, 600, "Latest releases"),
-    ...releases.flatMap(({ name, version, date }, i) => {
-      const line = y + 38 + i * 33;
-      return [
-        text(x, line, 16, COLOR.text, 400, name),
-        text(x + width - 62, line, 16, COLOR.gold, 500, version, { end: true }),
-        text(x + width, line, 15, COLOR.dim, 400, shortDate(date), { end: true }),
-      ];
-    }),
-  ];
-}
-
-function drawLanguages(languages, x, y, width) {
-  const parts = [text(x, y, 18, COLOR.white, 600, "Languages in these projects")];
+function drawLanguages(title, languages, x, y, width) {
+  const parts = [text(x, y, 18, COLOR.white, 600, title)];
   let position = x;
   languages.forEach(({ name, share, color }, i) => {
     const column = x + (i % 2) * (width / 2 + 6);
@@ -139,11 +131,13 @@ function drawLanguages(languages, x, y, width) {
   return parts;
 }
 
-export function drawProjects(releases, languages, narrow, font) {
-  const label = `Latest releases: ${releases.map((r) => `${r.name} ${r.version}`).join(", ")}`;
+export function drawProjects(languages, others, narrow, font) {
+  const [here, elsewhere] = ["Languages in these projects", "Languages in my other projects"];
+  const list = (items) => items.map(({ name, share }) => `${name} ${Math.round(share * 100)}%`).join(", ");
+  const label = `${here}: ${list(languages)}. ${elsewhere}: ${list(others)}`;
   const parts = narrow
-    ? [...drawReleases(releases, 28, 46, 364), `<path d="M28 208h364" stroke="${COLOR.line}"/>`, ...drawLanguages(languages, 28, 250, 364)]
-    : [...drawReleases(releases, 44, 54, 366), `<path d="M437 36v150" stroke="${COLOR.line}"/>`, ...drawLanguages(languages, 464, 54, 340)];
+    ? [...drawLanguages(here, languages, 28, 46, 364), `<path d="M28 208h364" stroke="${COLOR.line}"/>`, ...drawLanguages(elsewhere, others, 28, 250, 364)]
+    : [...drawLanguages(here, languages, 44, 54, 350), `<path d="M424 36v150" stroke="${COLOR.line}"/>`, ...drawLanguages(elsewhere, others, 454, 54, 350)];
   return narrow ? card(420, 420, label, parts.join("\n"), font) : card(848, 222, label, parts.join("\n"), font);
 }
 
@@ -152,32 +146,24 @@ async function main(args) {
   if (!args.includes("--out") || !out) throw new Error("Usage: node scripts/widgets.mjs --out <folder>");
 
   const repos = selectRepos(await fetchRepos());
-  const [font, details] = await Promise.all([
+  const [font, others, details] = await Promise.all([
     readFile(new URL("../assets/geist.woff", import.meta.url), "base64"),
-    Promise.all(repos.map(async (repo) => ({
-      readme: await api(`/repos/${ORG}/${repo.name}/readme`, "application/vnd.github.raw"),
-      release: (await api(`/repos/${ORG}/${repo.name}/releases?per_page=10`)).find((r) => !r.draft && !r.prerelease),
-      languages: await api(`/repos/${ORG}/${repo.name}/languages`),
-    }))),
+    readFile(new URL("../assets/other-languages.json", import.meta.url), "utf8"),
+    Promise.all(repos.map((repo) => api(`/repos/${ORG}/${repo.name}/languages`))),
   ]);
 
-  const projects = buildProjects(repos, Object.fromEntries(repos.map((repo, i) => [repo.name, details[i].readme])));
-  const releases = details
-    .map(({ release }, i) => release && { name: projects[i].name, version: release.tag_name.replace(/^v/, ""), date: release.published_at })
-    .filter(Boolean)
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, MAX_RELEASES);
   const bytes = {};
-  for (const { languages } of details) for (const [name, count] of Object.entries(languages)) bytes[name] = (bytes[name] ?? 0) + count;
+  for (const languages of details) for (const [name, count] of Object.entries(languages)) bytes[name] = (bytes[name] ?? 0) + count;
 
   const today = new Date().toISOString().slice(0, 10);
   const languages = shares(bytes);
+  const otherLanguages = shares(JSON.parse(others).shares);
   await mkdir(out, { recursive: true });
   await Promise.all([
     writeFile(`${out}/devices.svg`, drawDevices(DEVICES, today, false, font)),
     writeFile(`${out}/devices-mobile.svg`, drawDevices(DEVICES, today, true, font)),
-    writeFile(`${out}/projects.svg`, drawProjects(releases, languages, false, font)),
-    writeFile(`${out}/projects-mobile.svg`, drawProjects(releases, languages, true, font)),
+    writeFile(`${out}/projects.svg`, drawProjects(languages, otherLanguages, false, font)),
+    writeFile(`${out}/projects-mobile.svg`, drawProjects(languages, otherLanguages, true, font)),
   ]);
 }
 

@@ -41,7 +41,7 @@ My main job is at [Twogether.One](https://www.twogether.one). On the side, I bui
 <p>
 <picture>
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/sidneyhornych/sidneyhornych/widgets/projects-mobile.svg">
-  <img src="https://raw.githubusercontent.com/sidneyhornych/sidneyhornych/widgets/projects.svg" alt="Latest releases of these projects and the languages they are written in" width="100%">
+  <img src="https://raw.githubusercontent.com/sidneyhornych/sidneyhornych/widgets/projects.svg" alt="Languages in these projects and in my other projects" width="100%">
 </picture>
 </p>
 

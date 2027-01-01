@@ -1,0 +1,14 @@
+{
+  "measured": "2027-01-01",
+  "shares": {
+    "TypeScript": 0.8111,
+    "CSS": 0.0731,
+    "Python": 0.0363,
+    "JavaScript": 0.0315,
+    "HTML": 0.0271,
+    "SQL": 0.0104,
+    "Jinja": 0.0053,
+    "Swift": 0.0043,
+    "Shell": 0.0008
+  }
+}
