@@ -18,7 +18,16 @@ My main job is at [Twogether.One](https://www.twogether.one). On the side, I bui
 <p>
 <picture>
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/sidneyhornych/sidneyhornych/widgets/devices-mobile.svg">
-  <img src="https://raw.githubusercontent.com/sidneyhornych/sidneyhornych/widgets/devices.svg" alt="Devices with a new job: a Kindle Voyage is a weather panel, an Alcatel U3 is a monitor for a Mac, a CHiQ TV has an ad-free home screen and no bloatware, and a Zigbee adapter is a status light for the home" width="100%">
+  <img src="https://raw.githubusercontent.com/sidneyhornych/sidneyhornych/widgets/devices.svg" alt="Devices with a new job: a Kindle Voyage is a weather panel, an Alcatel U3 is a monitor for a Mac, a Lenovo Tab M10 is a home dashboard, a CHiQ TV has an ad-free home screen and no bloatware, and a Zigbee adapter is a status light for the home" width="100%">
+</picture>
+</p>
+
+**A faster old tablet**<br>The dashboard has less work to do now, and the tablet no longer runs apps nobody used. I measured everything on the tablet itself.
+
+<p>
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/sidneyhornych/sidneyhornych/widgets/speedup-mobile.svg">
+  <img src="https://raw.githubusercontent.com/sidneyhornych/sidneyhornych/widgets/speedup.svg" alt="A Lenovo Tab M10 before and after: 93% fewer screen redraws and 79% less processor time when idle, a 53% shorter freeze and 33% less time to load the dashboard" width="100%">
 </picture>
 </p>
 

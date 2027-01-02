@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Draws the pictures of the profile README as SVG: the devices with a new job,
+// how much faster an old tablet became,
 // and the languages of the public projects next to those of the other ones.
 //
 //   node scripts/widgets.mjs --out <folder>
@@ -39,6 +40,10 @@ export const DEVICES = [
     icon: '<rect x="5" y="1" width="20" height="36" rx="4" fill="none" stroke="#a5a2ac" stroke-width="2"/><rect x="8.5" y="6" width="13" height="26" rx="1" fill="#ffc86e"/>',
   },
   {
+    name: "Lenovo Tab M10", was: "A tablet from 2020", job: "Home dashboard", made: "2020-03-17", hired: "2027-01-02",
+    icon: '<rect x="2" y="1" width="26" height="36" rx="3.5" fill="none" stroke="#a5a2ac" stroke-width="2"/><rect x="6" y="5" width="8" height="8" rx="1.5" fill="#ffc86e"/><rect x="16" y="5" width="8" height="8" rx="1.5" fill="#77747e"/><rect x="6" y="15" width="18" height="8" rx="1.5" fill="#77747e"/><rect x="6" y="25" width="8" height="8" rx="1.5" fill="#77747e"/><rect x="16" y="25" width="8" height="8" rx="1.5" fill="#ffc86e"/>',
+  },
+  {
     name: "CHiQ U43QM8V", was: "A TV from 2023", job: "Ad-free home screen, no bloatware", made: "2023-07-01", hired: "2026-11-19",
     icon: '<rect x="-2" y="7" width="34" height="20" rx="1" fill="#26262b" stroke="#a5a2ac" stroke-width="1.5"/><path d="M2 27.500l-3.500 4M28 27.500l3.500 4" stroke="#a5a2ac" stroke-width="2" stroke-linecap="round"/><rect x="2" y="11" width="7.500" height="5" rx="1" fill="#ffc86e"/><rect x="11.250" y="11" width="7.500" height="5" rx="1" fill="#77747e"/><rect x="20.500" y="11" width="7.500" height="5" rx="1" fill="#77747e"/>',
   },
@@ -46,6 +51,16 @@ export const DEVICES = [
     name: "Connect ZBT-2", was: "A Zigbee adapter from 2025", job: "Status light for the home", made: "2025-11-19", hired: "2026-12-21",
     icon: '<path d="M12.500 11h5l1 18h-7z" fill="#d8d3c4"/><rect x="12" y="2" width="6" height="9" rx="1.5" fill="#ffb000"/><rect x="5" y="29" width="20" height="7" rx="3" fill="#d8d3c4"/>',
   },
+];
+
+// The Lenovo tablet before and after the cleanup, measured on the tablet itself.
+// "load" and "freeze" are averages of 5 runs before and 6 after, the other two
+// are short single measurements.
+export const SPEEDUP = [
+  { name: "Screen redraws when idle", before: "365 in 8 s", after: "27 in 8 s", left: 27 / 365 },
+  { name: "Processor time when idle", before: "121 s a minute", after: "26 s a minute", left: 26 / 121 },
+  { name: "Longest freeze while loading", before: "2.4 s", after: "1.1 s", left: 1.1 / 2.35 },
+  { name: "Time to load the dashboard", before: "8.1 s", after: "5.4 s", left: 5.43 / 8.1 },
 ];
 
 const escape = (text) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -105,6 +120,30 @@ export function drawDevices(devices, today, narrow, font) {
   return card(width, bottom + 40, label, parts.join("\n"), font);
 }
 
+// The whole bar is the value before, the gold part is what is left of it.
+export function drawSpeedup(rows, narrow, font) {
+  const width = narrow ? 420 : 848;
+  const edge = narrow ? 28 : 44;
+  const rowHeight = narrow ? 86 : 70;
+  const less = (row) => `${Math.round((1 - row.left) * 100)}% less`;
+  const parts = [text(edge, 54, narrow ? 22 : 24, COLOR.white, 600, "An old tablet, made faster", { spacing: -0.4 })];
+  if (!narrow) parts.push(text(width - edge, 54, 15, COLOR.dim, 400, "Lenovo Tab M10, before and after", { end: true }));
+  rows.forEach((row, i) => {
+    const top = 98 + i * rowHeight;
+    const values = `${row.before} before, ${row.after} now`;
+    const bar = width - 2 * edge;
+    parts.push(
+      text(edge, top, 17, COLOR.white, 600, row.name),
+      text(width - edge, top, 17, COLOR.gold, 600, less(row), { end: true }),
+      narrow ? text(edge, top + 21, 14, COLOR.dim, 400, values) : text(edge + 270, top, 15, COLOR.dim, 400, values),
+      `<rect x="${edge}" y="${top + (narrow ? 34 : 15)}" width="${bar}" height="14" rx="2" fill="#5b432a"/>`,
+      `<rect x="${edge}" y="${top + (narrow ? 34 : 15)}" width="${round(bar * row.left)}" height="14" rx="2" fill="${COLOR.gold}"/>`,
+    );
+  });
+  const label = `An old tablet, made faster: ${rows.map((row) => `${row.name}, ${less(row)}`).join("; ")}`;
+  return card(width, 98 + rows.length * rowHeight - (narrow ? 10 : 12), label, parts.join("\n"), font);
+}
+
 // The four largest languages, and the rest together.
 export function shares(byLanguage) {
   const sorted = Object.entries(byLanguage).sort((a, b) => b[1] - a[1]);
@@ -162,6 +201,8 @@ async function main(args) {
   await Promise.all([
     writeFile(`${out}/devices.svg`, drawDevices(DEVICES, today, false, font)),
     writeFile(`${out}/devices-mobile.svg`, drawDevices(DEVICES, today, true, font)),
+    writeFile(`${out}/speedup.svg`, drawSpeedup(SPEEDUP, false, font)),
+    writeFile(`${out}/speedup-mobile.svg`, drawSpeedup(SPEEDUP, true, font)),
     writeFile(`${out}/projects.svg`, drawProjects(languages, otherLanguages, false, font)),
     writeFile(`${out}/projects-mobile.svg`, drawProjects(languages, otherLanguages, true, font)),
   ]);

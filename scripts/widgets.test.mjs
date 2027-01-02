@@ -1,7 +1,7 @@
 // node --test scripts/*.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { daysSince, DEVICES, drawDevices, drawProjects, shares } from "./widgets.mjs";
+import { daysSince, DEVICES, drawDevices, drawProjects, drawSpeedup, shares, SPEEDUP } from "./widgets.mjs";
 
 test("the first day on the job counts", () => {
   assert.equal(daysSince("2026-12-31", "2026-12-31"), 1);
@@ -29,7 +29,7 @@ test("a language has one color in both charts", () => {
 
 test("pictures are complete and names are escaped", () => {
   for (const narrow of [false, true]) {
-    const svgs = [drawDevices(DEVICES, "2027-01-01", narrow, ""), drawProjects(shares({ "A & B": 1 }), shares({ C: 1 }), narrow, "")];
+    const svgs = [drawDevices(DEVICES, "2027-01-01", narrow, ""), drawSpeedup(SPEEDUP, narrow, ""), drawProjects(shares({ "A & B": 1 }), shares({ C: 1 }), narrow, "")];
     for (const svg of svgs) {
       assert.match(svg, /^<svg [\s\S]+<\/svg>\n$/);
       assert.doesNotMatch(svg, /NaN|undefined|A & B/);
