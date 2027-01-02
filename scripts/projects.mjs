@@ -26,6 +26,7 @@ export const EXCLUDE = new Set([".github", "boardherald-mcp"]);
 export const DISPLAY_NAMES = {
   "ctek-cs-one": "CTEK CS ONE",
   "zbt2-light": "ZBT-2 Light",
+  "wireless-debugging-switch": "Wireless Debugging Switch",
   "BananaLabs": "BananaMigrator.",
 };
 
@@ -35,6 +36,7 @@ export const TAGLINES = {
   "mac-chip-meter": "An old Android phone shows how hard your Mac is working.",
   "kindle-weather-desk-panel": "An old Kindle becomes a calm weather panel for your desk.",
   "zbt2-light": "The light on your Zigbee adapter shows how your home is doing.",
+  "wireless-debugging-switch": "Turn on encrypted debugging of a wall tablet from Home Assistant, only while you need it.",
   "ctek-cs-one": "Follow every charge of your battery in Home Assistant.",
   "BananaLabs": "Moves a site off Framer to your own hosting. A plugin for Claude Code.",
 };

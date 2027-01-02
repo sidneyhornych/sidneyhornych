@@ -34,6 +34,8 @@ My main job is at [Twogether.One](https://www.twogether.one). On the side, I bui
 
 **[BananaMigrator.](https://github.com/getbananalabs/BananaLabs)**<br>Moves a site off Framer to your own hosting. A plugin for Claude Code.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="texttop"></picture> [getbananalabs/BananaLabs](https://github.com/getbananalabs/BananaLabs)
 
+**[Wireless Debugging Switch](https://github.com/getbananalabs/wireless-debugging-switch)**<br>Turn on encrypted debugging of a wall tablet from Home Assistant, only while you need it.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="texttop"></picture> [getbananalabs/wireless-debugging-switch](https://github.com/getbananalabs/wireless-debugging-switch)
+
 <!-- projects:end -->
 
 **[A clean Google TV](https://github.com/Gathin23/cleanyourtv/discussions/5290)**<br>No bloatware and no ads on the home screen, thanks to cleanyourtv. I added screen time and a daily limit in Home Assistant.<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/github-dark.svg"><img src="assets/github-light.svg" alt="GitHub" width="16" height="16" align="texttop"></picture> [Gathin23/cleanyourtv, discussion 5290](https://github.com/Gathin23/cleanyourtv/discussions/5290)
